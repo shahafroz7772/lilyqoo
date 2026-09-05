@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lilyqoo — Campus Marketplace</title>
+<meta name="description" content="A campus classifieds marketplace for students in Virginia, DC, and Maryland — buy and sell textbooks, furniture, bikes, and more without leaving campus.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2v16M12 18l-5-3M12 18l5-3"/></svg>
+      </span>
+      <h1>lilyqoo</h1>
+    </a>
+    <nav>
+      <a href="#categories">Browse</a>
+      <a href="#listings">Recent</a>
+      <a href="#filters">Colleges</a>
+    </nav>
+    <button class="post-btn" id="open-post" type="button">Post a listing</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h2>Buy and sell, without leaving campus.</h2>
+      <p>A marketplace built for students in Virginia, DC, and Maryland — dorm furniture, textbooks, bikes, and everything else you don't want to haul home.</p>
+      <form class="search" id="search-form">
+        <input type="text" id="search-input" placeholder="Search mini fridge, textbooks, bike…" aria-label="Search listings">
+        <button type="submit">Search</button>
+      </form>
+      <div class="stat-line"><span class="dot"></span> <span id="listing-count">0</span> listings live right now across <span id="campus-count">0</span> campuses</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="mini-card c1"><div class="tag">Mini fridge</div><div class="price">$40</div></div>
+      <div class="mini-card c2"><div class="tag">Calc textbook</div><div class="price">$15</div></div>
+      <div class="mini-card c3"><div class="tag">Trek mountain bike</div><div class="price">$180</div></div>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="section-head">
+      <h3>Browse by category</h3>
+      <span id="category-count">9 categories</span>
+    </div>
+    <div class="grid" id="category-grid"></div>
+  </section>
+
+  <section class="listings" id="listings">
+    <div class="section-head">
+      <h3>Recently posted</h3>
+      <div class="listing-controls">
+        <button class="clear-btn" id="clear-filters" type="button" hidden>Clear filters ×</button>
+        <span id="listings-meta">Updated hourly</span>
+      </div>
+    </div>
+    <div class="listing-row" id="listing-row"></div>
+    <p class="empty-state" id="empty-state" hidden>No listings match your filters — try clearing them, or <a href="#" id="empty-post-link">post one yourself</a>.</p>
+  </section>
+
+  <section class="filters" id="filters">
+    <div class="filter-block">
+      <h4>Browsing near</h4>
+      <div class="chip-row" id="state-chips"></div>
+    </div>
+    <div class="filter-block">
+      <h4>Popular colleges</h4>
+      <div class="chip-row" id="college-chips"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>lilyqoo — local to VA, DC &amp; MD campuses</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+</div>
+
+<dialog id="post-dialog">
+  <form id="post-form" method="dialog">
+    <h3>Post a listing</h3>
+
+    <label for="f-title">Title</label>
+    <input type="text" id="f-title" name="title" maxlength="60" required autocomplete="off">
+
+    <div class="field-row">
+      <div>
+        <label for="f-price">Price (USD)</label>
+        <input type="number" id="f-price" name="price" min="0" step="1" inputmode="numeric" required>
+      </div>
+      <div>
+        <label for="f-category">Category</label>
+        <select id="f-category" name="category" required></select>
+      </div>
+    </div>
+
+    <label for="f-college">College</label>
+    <select id="f-college" name="college" required></select>
+
+    <label for="f-description">Description</label>
+    <textarea id="f-description" name="description" rows="3" maxlength="280" required placeholder="Condition, pickup location, anything a buyer should know…"></textarea>
+
+    <label for="f-contact">Your contact email</label>
+    <input type="email" id="f-contact" name="contact" required placeholder="you@college.edu">
+
+    <div class="form-actions">
+      <button type="button" class="btn-ghost" id="cancel-post">Cancel</button>
+      <button type="submit" class="btn-brass">Post listing</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
