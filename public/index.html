@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lilyqoo — campus classifieds for VA, DC &amp; MD</title>
+<meta name="description" content="Campus classifieds for students in Virginia, DC, and Maryland — buy and sell textbooks, furniture, bikes, and more without leaving campus.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="logo" href="/" data-link>lilyqoo</a>
+    <form class="top-search" id="top-search" role="search" action="/search">
+      <input type="search" name="q" id="top-q" placeholder="search lilyqoo" aria-label="Search listings" autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+    <nav class="top-nav" id="top-nav" aria-label="Account"></nav>
+    <a class="btn btn-post" href="/post" data-link>+ post</a>
+  </div>
+</header>
+<div class="verify-banner" id="verify-banner" role="status" hidden></div>
+<main id="view" tabindex="-1"><p class="loading">Loading…</p></main>
+<footer class="site-footer">
+  <div>
+    <a href="/" data-link>lilyqoo</a> · campus classifieds for VA, DC &amp; MD
+    · <a href="/safety" data-link>safety tips</a>
+    · <a href="/terms" data-link>terms</a>
+  </div>
+  <div>© <span id="year"></span> lilyqoo</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
