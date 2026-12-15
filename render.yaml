@@ -1,0 +1,28 @@
+# Render Blueprint: New > Blueprint > pick this repo. Builds the Dockerfile.
+# Listings live in an external Postgres (Neon's free tier works), so the free web plan is enough.
+services:
+  - type: web
+    name: lilyqoo
+    runtime: docker
+    plan: free               # sleeps when idle; the first visit after that takes ~30-60s
+    region: ohio             # keep it next to the database (Neon us-east-2)
+    healthCheckPath: /healthz
+    autoDeploy: true
+    domains:
+      - www.lilyqoo.com
+      - lilyqoo.com
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # paste the Neon connection string in the dashboard
+      - key: CANONICAL_HOST
+        value: www.lilyqoo.com   # lilyqoo.com and the onrender.com URL redirect here
+      - key: SEED_DEMO
+        value: "false"       # "true" adds 5 example listings to an empty database
+      - key: POSTS_PER_HOUR
+        value: "10"
+      - key: APP_URL
+        value: https://www.lilyqoo.com   # links in emails point here
+      - key: RESEND_API_KEY
+        sync: false          # from resend.com; once set, new accounts must confirm their email
+      - key: EMAIL_FROM
+        value: lilyqoo <no-reply@lilyqoo.com>
