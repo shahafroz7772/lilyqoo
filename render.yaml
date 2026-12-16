@@ -5,7 +5,7 @@ services:
     name: lilyqoo
     runtime: docker
     plan: free               # sleeps when idle; the first visit after that takes ~30-60s
-    region: ohio             # keep it next to the database (Neon us-east-2)
+    region: virginia         # keep it next to the database (Neon us-east-1)
     healthCheckPath: /healthz
     autoDeploy: true
     domains:

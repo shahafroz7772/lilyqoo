@@ -105,7 +105,7 @@ TEST_DATABASE_URL=postgres://user:pass@localhost:5432/lilyqoo_test npm test
 
 ## Deploy
 
-1. **Database** — create a free project at [neon.tech](https://neon.tech) (region US East / Ohio) and copy its connection string.
+1. **Database** — create a free project at [neon.tech](https://neon.tech) (region US East / N. Virginia, to match `render.yaml`) and copy its connection string.
 2. **App** — on [render.com](https://render.com): **New → Blueprint**, pick this repo, paste the connection string as `DATABASE_URL`.
 3. **Domain** — Render adds `www.lilyqoo.com` and `lilyqoo.com` from the blueprint (Settings → Custom Domains). At the domain registrar (GoDaddy), set:
    - `www` — **CNAME** → `<your-service>.onrender.com`
