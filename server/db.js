@@ -1,7 +1,7 @@
 import pg from 'pg';
 import crypto from 'node:crypto';
 
-// Each entry runs once, in order, inside a transaction. Never edit a shipped entry: add a new one.
+// Each entry runs once, in order; pending entries are applied together in one transaction. Never edit a shipped entry: add a new one.
 const MIGRATIONS = [
   // 1: the original anonymous listings table (kept so old databases upgrade cleanly)
   `CREATE TABLE IF NOT EXISTS listings (
@@ -102,7 +102,7 @@ const escapeLike = (s) => s.replace(/[\\%_]/g, '\\$&');
 
 export function createDb(connectionString) {
   const local = /localhost|127\.0\.0\.1/.test(connectionString);
-  const pool = new pg.Pool({ connectionString, ssl: local ? false : { rejectUnauthorized: false }, max: 5 });
+  const pool = new pg.Pool({ connectionString, ssl: !local, max: 5 });
   const one = async (sql, args) => (await pool.query(sql, args)).rows[0] ?? null;
 
   return {
@@ -111,23 +111,21 @@ export function createDb(connectionString) {
     async migrate() {
       const client = await pool.connect();
       try {
-        // One instance migrates at a time.
-        await client.query('SELECT pg_advisory_lock(727274)');
+        // One instance migrates at a time. The lock belongs to the transaction, so it is always released,
+        // even through a transaction-mode pooler such as Neon's, where session locks can leak.
+        await client.query('BEGIN');
+        await client.query('SELECT pg_advisory_xact_lock(727274)');
         await client.query('CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())');
         const { rows } = await client.query('SELECT coalesce(max(version), 0) AS v FROM schema_migrations');
         for (let v = rows[0].v + 1; v <= MIGRATIONS.length; v++) {
-          await client.query('BEGIN');
-          try {
-            await client.query(MIGRATIONS[v - 1]);
-            await client.query('INSERT INTO schema_migrations (version) VALUES ($1)', [v]);
-            await client.query('COMMIT');
-          } catch (err) {
-            await client.query('ROLLBACK');
-            throw err;
-          }
+          await client.query(MIGRATIONS[v - 1]);
+          await client.query('INSERT INTO schema_migrations (version) VALUES ($1)', [v]);
         }
+        await client.query('COMMIT');
+      } catch (err) {
+        await client.query('ROLLBACK').catch(() => {});
+        throw err;
       } finally {
-        await client.query('SELECT pg_advisory_unlock(727274)').catch(() => {});
         client.release();
       }
     },
